@@ -25,8 +25,28 @@ def human_size(num_bytes):
     # if it is 1024 GB or larger, return it in TB
     return f"{num_bytes:.1f} TB"
 
+def folder_size(path):
+    """ Walk through a folder and return the total size of all files in bytes. """
+    total_bytes = 0
+
+    for root, dirs, files in os.walk(path):
+        for name in files:
+            full_path = os.path.join(root, name)
+            try:
+                total_bytes += os.path.getsize(full_path)
+            except (PermissionError, FileNotFoundError):
+                pass # skip locked or temporary files instead of crashing
+    return total_bytes
 
 print("--- Testing disk_usage('.') ---")
+current_size = folder_size(".")
+print("PySentinel folder size:", human_size(current_size))
+
+document_path = os.path.expanduser("~/Documents")
+document_size = folder_size(document_path)
+print("Documents path:", document_path)
+print("Documents size:", human_size(document_size))
+
 total, used, free = disk_usage(".")
 print(f"Total: {total} GB")
 print(f"Used: {used} GB")
