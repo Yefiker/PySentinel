@@ -38,6 +38,22 @@ def folder_size(path):
                 pass # skip locked or temporary files instead of crashing
     return total_bytes
 
+def largest_files(path, n):
+    """Return the n largest files in path as a list of (size, filepath) tuples."""
+    files_list = []
+
+    for root, dirs, files in os.walk(path):
+        for name in files:
+            full_path = os.path.join(root, name)
+            try:
+                size = os.path.getsize(full_path)
+                files_list.append((size, full_path))
+            except (PermissionError, FileNotFoundError):
+                pass
+
+    sorted_files = sorted(files_list, reverse=True)
+    return sorted_files[:n]
+
 print("--- Testing disk_usage('.') ---")
 current_size = folder_size(".")
 print("PySentinel folder size:", human_size(current_size))
@@ -57,3 +73,10 @@ print("500 bytes     ->", human_size(500))
 print("1024 bytes     ->", human_size(1024))
 print("5242880 bytes     ->", human_size(5242880))
 print("3000000000 Bytes     ->", human_size(3000000000))
+
+# --- Testing Day 4 Function ---
+print("\n--- Testing largest_files() (Top 5 in Documents) ---")
+top_files = largest_files(document_path, 5)
+
+for size, filepath in top_files:
+    print(f"{human_size(size):>10}  |  {filepath}")
