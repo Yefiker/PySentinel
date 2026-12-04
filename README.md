@@ -13,6 +13,6 @@ A lightweight Python system health monitor built using only the Python standard 
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/PySentinel.git
+   git clone https://github.com/Yefiker/PySentinel.git
    cd PySentinel
    ```
