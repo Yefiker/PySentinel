@@ -54,29 +54,65 @@ def largest_files(path, n):
     sorted_files = sorted(files_list, reverse=True)
     return sorted_files[:n]
 
-print("--- Testing disk_usage('.') ---")
-current_size = folder_size(".")
-print("PySentinel folder size:", human_size(current_size))
+def count_extensions(path):
+    """ Count how many files exist for each file extension in path."""
+    ext_counts = {}
 
-document_path = os.path.expanduser("~/Documents")
-document_size = folder_size(document_path)
-print("Documents path:", document_path)
-print("Documents size:", human_size(document_size))
+    for root, dirs, files in os.walk(path):
+        for name in files:
+            base, ext = os.path.splitext(name)
+            ext = ext.lower() if ext else "No Extension"
+            ext_counts[ext] = ext_counts.get(ext, 0) + 1
+    return ext_counts
+    
+def main():
+    target = input("Enter folder to scan (press Enter for current folder):").strip()
+    if target == "":
+        target = "."
 
-total, used, free = disk_usage(".")
-print(f"Total: {total} GB")
-print(f"Used: {used} GB")
-print(f"Free: {free} GB")
+    target = os.path.expanduser(target) #expan ~ incase user enter something like ~/Downloads
 
-print("\n -- Testing human_size() ---")
-print("500 bytes     ->", human_size(500))
-print("1024 bytes     ->", human_size(1024))
-print("5242880 bytes     ->", human_size(5242880))
-print("3000000000 Bytes     ->", human_size(3000000000))
+    if not os.path.isdir(target):
+        print(f"\n[Error] The folder '{target}' does not exist. Please check the path and try again.")
+        return
 
-# --- Testing Day 4 Function ---
-print("\n--- Testing largest_files() (Top 5 in Documents) ---")
-top_files = largest_files(document_path, 5)
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    total_gb, used_gb, free_gb = disk_usage(target)
+    free_percent = round((free_gb / total_gb) * 100, 1) if total_gb > 0 else 0.0
 
-for size, filepath in top_files:
-    print(f"{human_size(size):>10}  |  {filepath}")
+    scanned_bytes = folder_size(target)
+    scanned_size = human_size(scanned_bytes)
+    top_files = largest_files(target, 5)
+    ext_counts = count_extensions(target)
+
+    print("\n" + "=" * 55)
+    print(f" PySentinel System Health Report  |  {timestamp}")
+    print("=" * 55)
+    print(f"Scanned Folder : {os.path.abspath(target)}")
+    print(f"Disk Space     : Total: {total_gb} GB | Used: {used_gb} GB | Free: {free_gb} GB ({free_percent}%)")
+    print(f"Folder Size    : {scanned_size}")
+    print("\nTop 5 Largest Files:")
+
+    if not top_files:
+        print("No files found in the specified folder.")
+    else:
+        for size, filepath in top_files:
+            print(f"  {human_size(size):>10}  |  {filepath}")
+
+    print("\nFile Counts by Extension (Top 10):")
+    if not ext_counts:
+            print(" No files found.")
+    else:
+        sorted_ext_counts = sorted(ext_counts.items(), key=lambda item: item[1], reverse=True)
+        for ext, count in sorted_ext_counts[:10]:
+            print(f"  {count:>5} {ext}")
+    print("=" * 55)
+
+    log_line = f"{timestamp} | Free Disk: {free_percent}% | Folder Size: {scanned_size} | Path: {os.path.abspath(target)}\n"
+    with open("health_log.txt", "a", encoding="utf-8") as log_file:
+        log_file.write(log_line)
+
+    print("summary saved to health_log.txt\n")
+
+if __name__ == "__main__":
+    main()

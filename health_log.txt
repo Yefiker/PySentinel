@@ -1,0 +1,6 @@
+2026-12-04 20:42:52 | Free Disk: 52.6% | Folder Size: 39.6 KB | Path: C:\Users\Yefiker Bisrat\OneDrive\Documents\PySentinel
+2026-12-04 20:44:09 | Free Disk: 52.6% | Folder Size: 0.0 B | Path: C:\Users\Yefiker Bisrat\Documents
+2026-12-04 20:50:09 | Free Disk: 52.6% | Folder Size: 39.5 KB | Path: C:\Users\Yefiker Bisrat\OneDrive\Documents\PySentinel
+2026-12-04 20:50:23 | Free Disk: 52.6% | Folder Size: 11.8 GB | Path: C:\Users\Yefiker Bisrat\Downloads
+2026-12-04 21:00:14 | Free Disk: 52.6% | Folder Size: 40.4 KB | Path: C:\Users\Yefiker Bisrat\OneDrive\Documents\PySentinel
+2026-12-04 21:03:52 | Free Disk: 52.6% | Folder Size: 40.5 KB | Path: C:\Users\Yefiker Bisrat\OneDrive\Documents\PySentinel
