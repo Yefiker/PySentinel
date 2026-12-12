@@ -3,7 +3,7 @@ import os
 import sys
 from datetime import datetime
 
-from checks import DiskSpaceCheck, FolderSizeCheck, LargeFileCheck
+from checks import DiskSpaceCheck, FolderSizeCheck, LargeFileCheck, FileAgeCheck
 from config import load_config
 
 HISTORY_FILE = "history.json"
@@ -24,11 +24,13 @@ def build_checks(config):
 
     max_folder_mb = config.get("max_folder_mb", 500)
     max_file_mb = config.get("max_file_mb", 100)
+    max_age_days = config.get("max_age_days", 7)
 
     for folder in config.get("folders", ["."]):
         checks.append(FolderSizeCheck(folder, max_folder_mb=max_folder_mb))
         checks.append(LargeFileCheck(folder, max_file_mb=max_file_mb))
-
+    for backup_folder in config.get("backup_folders", ["."]):
+        checks.append(FileAgeCheck(backup_folder, max_age_days=max_age_days))
     return checks
 
 

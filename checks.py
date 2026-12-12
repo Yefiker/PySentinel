@@ -1,5 +1,6 @@
 import os
 import shutil
+import time
 
 def human_size(num_bytes):
     """Convert raw bytes into a human-readable string (e.g., 5.0MB)."""
@@ -129,6 +130,44 @@ class LargeFileCheck(Check):
 
         detail = f"Largest file: {filename} ({human_size(largest_size)}) | max: {self.max_file_mb} MB)"
         return self.make_result(status, detail)
+
+class FileAgeCheck(Check):
+    """Warn if a backup folder has no files newer than max_age_days."""
+
+    def __init__(self, path=".", max_age_days=7):
+        super().__init__(f"File Age ({path})")
+        self.path = os.path.expanduser(path)
+        self.max_age_days = max_age_days
+
+    def run(self):
+        if not os.path.isdir(self.path):
+            return self.make_result("FAIL", f"Path not found: {self.path}")
+
+        newest_mtime = None
+        for root, dirs, files in os.walk(self.path):
+            for name in files:
+                full_path = os.path.join(root, name)
+                try:
+                    mtime = os.path.getmtime(full_path)
+                    if newest_mtime is None or mtime > newest_mtime:
+                        newest_mtime = mtime
+                except (PermissionError, FileNotFoundError):
+                    pass
+
+        if newest_mtime is None:
+            return self.make_result("WARN", "No files found in backup folder")
+
+        age_days = max(0.0, (time.time() - newest_mtime) / 86400)
+
+        if age_days > self.max_age_days:
+            status = "WARN"
+            detail = f"No files newer than {self.max_age_days} days (newest: {age_days:.1f} days old)"
+        else:
+            status = "OK"
+            detail = f"Newest file is {age_days:.1f} days old (limit: {self.max_age_days} days)"
+
+        return self.make_result(status, detail)
+
 
 if __name__ == "__main__":
     # sample = Check("Test check")
