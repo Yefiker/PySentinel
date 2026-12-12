@@ -98,5 +98,165 @@
         "detail": "Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-12 11:45:53",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.04 GB free of 475.72 gb (49.4 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 95.2 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (9.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 11:47:26",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.04 GB free of 475.72 gb (49.4 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 95.9 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (9.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "File Age (empty_backup)",
+        "status": "FAIL",
+        "detail": "Path not found: empty_backup"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 11:52:36",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.02 GB free of 475.72 gb (49.4 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 102.2 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (9.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "File Age (empty_backup)",
+        "status": "FAIL",
+        "detail": "Path not found: empty_backup"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 11:53:43",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.02 GB free of 475.72 gb (49.4 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 103.0 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (9.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 11:54:34",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "FAIL",
+        "detail": "235.02 GB free of 475.72 gb (49.4 % | min: 99%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 103.6 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (9.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (test_backup)",
+        "status": "WARN",
+        "detail": "No files found in backup folder"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 11:56:52",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.15 GB free of 475.72 gb (49.4 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 104.3 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (9.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      }
+    ]
   }
 ]

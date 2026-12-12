@@ -28,6 +28,7 @@ A lightweight Python system health monitor built using only the Python standard 
 - **JSON Configuration:** Change thresholds and watched folders in `config.json` without editing Python code.
 - **Colour-Coded Status:** Prints clear `OK` (Green), `WARN` (Yellow), and `FAIL` (Red) statuses using ANSI colour codes.
 - **Run History & Summary:** Saves the last 50 runs to `history.json` and summarizes per-check failures with `--summary`.
+- **Added FileAgeCheck:** To check if chosen backup folder has no files newer than 7 days.
 
 ## How to Run
 

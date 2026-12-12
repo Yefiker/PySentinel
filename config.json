@@ -7,7 +7,6 @@
         "."
     ],
     "backup_folders": [
-        ".",
-        "empty_backup"
+        "."
     ]
 }
