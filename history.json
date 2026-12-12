@@ -78,5 +78,25 @@
         "detail": "Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-12 11:23:10",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.29 GB free of 475.72 gb (49.5 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 85.3 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)"
+      }
+    ]
   }
 ]

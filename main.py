@@ -10,8 +10,8 @@ HISTORY_FILE = "history.json"
 
 COLORS = {
     "OK": "\033[32m",     # Green
-    "WARN": "\033[93m",   # Yellow
-    "FAIL": "\033[91m",   # Red
+    "WARN": "\033[33m",   # Yellow
+    "FAIL": "\033[31m",   # Red
     "RESET": "\033[0m",   # Default
 }
 
@@ -89,7 +89,6 @@ def show_summary(path=HISTORY_FILE):
 
 
 def main():
-    os.system("")  # Enable ANSI colours on Windows
 
     if "--summary" in sys.argv:
         show_summary()
