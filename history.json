@@ -1,0 +1,82 @@
+[
+  {
+    "timestamp": "2026-12-12 10:53:39",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.37 GB free of 475.72 gb (49.5 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 72.3 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 10:55:25",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "FAIL",
+        "detail": "235.37 GB free of 475.72 gb (49.5 % | min: 99%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "FAIL",
+        "detail": "Total size: 72.8 KB (max: 0.001 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 10:56:00",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.37 GB free of 475.72 gb (49.5 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 73.3 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 10:59:49",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "235.36 GB free of 475.72 gb (49.5 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 73.8 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)"
+      }
+    ]
+  }
+]
