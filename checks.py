@@ -1,6 +1,8 @@
 import os
 import shutil
 import time
+import urllib.error
+import urllib.request
 
 def human_size(num_bytes):
     """Convert raw bytes into a human-readable string (e.g., 5.0MB)."""
@@ -168,6 +170,56 @@ class FileAgeCheck(Check):
 
         return self.make_result(status, detail)
 
+class WebsiteCheck(Check):
+    """Check if a website responds with 2xx and measure response time."""
+
+    def __init__(self, url, timeout=5, max_response_ms=1500):
+        super().__init__(f"Website ({url})")
+        self.url = url
+        self.timeout = timeout
+        self.max_response_ms = max_response_ms
+        self.last_status_code = "ERR"
+        self.last_response_ms = 0.0
+
+    def run(self):
+        start = time.perf_counter()
+        try:
+            with urllib.request.urlopen(self.url, timeout=self.timeout) as response:
+                response_ms = round((time.perf_counter() - start) * 1000, 1)
+                status_code = response.status
+
+            self.last_status_code = status_code
+            self.last_response_ms = response_ms
+
+            if 200 <= status_code < 300:
+                if response_ms > self.max_response_ms:
+                    return self.make_result(
+                        "WARN",
+                        f"HTTP { status_code} | Slow response: {response_ms} ms (limit: {self.max_response_ms} ms)",
+                    )
+                return self.make_result("OK", f"HTTP {status_code} | {response_ms} ms")
+            return self.make_result("FAIL", f"HTTP {status_code} | {response_ms} ms")
+
+        except urllib.error.HTTPError as error:
+            response_ms = round((time.perf_counter() - start) * 1000, 1)
+            self.last_status_code = error.code
+            self.last_response_ms = response_ms
+            return self.make_result("FAIL", f"HTTP {error.code} | {response_ms} ms")
+
+        except TimeoutError:
+            self.last_status_code = "TIMEOUT"
+            self.last_response_ms = 0.0
+            return self.make_result("FAIL", f"Request timed out after {self.timeout}s")
+
+        except urllib.error.URLError as error:
+            self.last_status_code = "CONN_ERR"
+            self.last_response_ms = 0.0
+            return self.make_result("FAIL", f"Connection error: {error.reason}")
+
+        except OSError as e:
+            self.last_status_code = "ERR"
+            self.last_response_ms = 0.0
+            return self.make_result("FAIL", f"Request error: {e}")
 
 if __name__ == "__main__":
     # sample = Check("Test check")

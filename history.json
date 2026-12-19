@@ -258,5 +258,170 @@
         "detail": "Newest file is 0.0 days old (limit: 7 days)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-19 16:17:45",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "240.65 GB free of 475.72 gb (50.6 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 121.6 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (12.7 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 186.2 ms"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 | 276.4 ms"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 320.5 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "OK",
+        "detail": "HTTP 200 | 538.1 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 | 5529.4 ms"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-19 16:18:02",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "240.64 GB free of 475.72 gb (50.6 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 123.6 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (12.7 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 171.1 ms"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 | 267.4 ms"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 331.3 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "OK",
+        "detail": "HTTP 200 | 532.1 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 | 529.6 ms"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-19 16:18:53",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "240.64 GB free of 475.72 gb (50.6 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 125.6 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (12.7 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection error: [Errno 11001] getaddrinfo failed"
+      }
+    ]
   }
 ]

@@ -1,0 +1,19 @@
+timestamp,url,status_code,response_ms,status
+2026-12-19 16:17:38,https://example.com,200,186.2,OK
+2026-12-19 16:17:38,https://www.python.org,200,276.4,OK
+2026-12-19 16:17:38,https://github.com,200,320.5,OK
+2026-12-19 16:17:38,https://httpbin.org/status/200,200,538.1,OK
+2026-12-19 16:17:38,https://httpbin.org/status/404,404,5529.4,FAIL
+2026-12-19 16:17:38,https://this-site-does-not-exist-pysentinel.com,CONN_ERR,0.0,FAIL
+2026-12-19 16:17:59,https://example.com,200,171.1,OK
+2026-12-19 16:17:59,https://www.python.org,200,267.4,OK
+2026-12-19 16:17:59,https://github.com,200,331.3,OK
+2026-12-19 16:17:59,https://httpbin.org/status/200,200,532.1,OK
+2026-12-19 16:17:59,https://httpbin.org/status/404,404,529.6,FAIL
+2026-12-19 16:17:59,https://this-site-does-not-exist-pysentinel.com,CONN_ERR,0.0,FAIL
+2026-12-19 16:18:53,https://example.com,CONN_ERR,0.0,FAIL
+2026-12-19 16:18:53,https://www.python.org,CONN_ERR,0.0,FAIL
+2026-12-19 16:18:53,https://github.com,CONN_ERR,0.0,FAIL
+2026-12-19 16:18:53,https://httpbin.org/status/200,CONN_ERR,0.0,FAIL
+2026-12-19 16:18:53,https://httpbin.org/status/404,CONN_ERR,0.0,FAIL
+2026-12-19 16:18:53,https://this-site-does-not-exist-pysentinel.com,CONN_ERR,0.0,FAIL
