@@ -533,5 +533,170 @@
         "detail": "Connection failed (DNS error or unreachable)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-19 18:19:28",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "242.43 GB free of 475.72 gb (51.0 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 172.9 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: main.py (17.9 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 157.3 ms"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 | 362.1 ms"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 815.1 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "OK",
+        "detail": "HTTP 200 | 569.3 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 | 5545.6 ms"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection failed (DNS error or unreachable)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-19 18:19:40",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "242.43 GB free of 475.72 gb (51.0 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 177.6 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: main.py (17.9 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 48.1 ms"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 | 331.8 ms"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 824.1 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "WARN",
+        "detail": "HTTP 200 | Slow response: 5541.2 ms (limit: 1500 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 | 534.9 ms"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection failed (DNS error or unreachable)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-19 18:19:58",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "242.43 GB free of 475.72 gb (51.0 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 179.8 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: main.py (17.9 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 53.0 ms"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 | 330.2 ms"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 812.7 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "WARN",
+        "detail": "HTTP 200 | Slow response: 5550.1 ms (limit: 1500 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 | 5539.2 ms"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection failed (DNS error or unreachable)"
+      }
+    ]
   }
 ]

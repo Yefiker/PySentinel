@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="5">
+  <title>PySentinel Status</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 40px; }
+    h1 { color: #38bdf8; margin-bottom: 5px; }
+    .meta { color: #94a3b8; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #334155; }
+    th { background: #334155; color: #f8fafc; }
+    .badge { color: #fff; padding: 4px 10px; border-radius: 12px; font-weight: bold; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <h1>PySentinel Live Status</h1>
+  <p class="meta">Last updated: 2026-12-19 18:19:45 &middot; Auto-refreshes every 5s</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Check</th>
+        <th>Status</th>
+        <th>Detail</th>
+        <th>Last Checked</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Disk space (.)</td><td><span class='badge' style='background:#16a34a;'>OK</span></td><td>242.43 GB free of 475.72 gb (51.0 % | min: 20%)</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Folder Size (.)</td><td><span class='badge' style='background:#16a34a;'>OK</span></td><td>Total size: 179.8 KB (max: 500 MB)</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Large File (.)</td><td><span class='badge' style='background:#16a34a;'>OK</span></td><td>Largest file: main.py (17.9 KB) | max: 100 MB)</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>File Age (.)</td><td><span class='badge' style='background:#16a34a;'>OK</span></td><td>Newest file is 0.0 days old (limit: 7 days)</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Website (https://example.com)</td><td><span class='badge' style='background:#16a34a;'>OK</span></td><td>HTTP 200 | 53.0 ms</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Website (https://www.python.org)</td><td><span class='badge' style='background:#16a34a;'>OK</span></td><td>HTTP 200 | 330.2 ms</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Website (https://github.com)</td><td><span class='badge' style='background:#16a34a;'>OK</span></td><td>HTTP 200 | 812.7 ms</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Website (https://httpbin.org/status/200)</td><td><span class='badge' style='background:#ca8a04;'>WARN</span></td><td>HTTP 200 | Slow response: 5550.1 ms (limit: 1500 ms)</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Website (https://httpbin.org/status/404)</td><td><span class='badge' style='background:#dc2626;'>FAIL</span></td><td>HTTP 404 | 5539.2 ms</td><td>2026-12-19 18:19:45</td></tr>
+<tr><td>Website (https://this-site-does-not-exist-pysentinel.com)</td><td><span class='badge' style='background:#dc2626;'>FAIL</span></td><td>Connection failed (DNS error or unreachable)</td><td>2026-12-19 18:19:45</td></tr>
+
+    </tbody>
+  </table>
+</body>
+</html>

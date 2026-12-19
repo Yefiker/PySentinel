@@ -1,0 +1,2 @@
+2026-12-19 18:19:40 | ALERT: Website (https://httpbin.org/status/404) failed 2 times in a row (HTTP 404 | 534.9 ms)
+2026-12-19 18:19:40 | ALERT: Website (https://this-site-does-not-exist-pysentinel.com) failed 2 times in a row (Connection failed (DNS error or unreachable))

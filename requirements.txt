@@ -1,2 +1,2 @@
 requests
-system-certs
+certifi
