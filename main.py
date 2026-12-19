@@ -43,9 +43,14 @@ def build_checks(config):
 
     timeout = config.get("timeout_seconds", 5)
     max_response_ms = config.get("max_response_ms", 1500)
-    for url in config.get("sites", []):
-        checks.append(WebsiteCheck(url, timeout=timeout, max_response_ms=max_response_ms))
-
+    for site in config.get("sites", []):
+        if isinstance(site, dict):
+            url = site["url"]
+            expected = site.get("expected")
+        else:
+            url = site
+            expected = None
+        checks.append(WebsiteCheck(url, timeout=timeout, max_response_ms=max_response_ms, expected_word=expected))
     return checks
 
 

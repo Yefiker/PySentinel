@@ -12,9 +12,9 @@
     "timeout_seconds": 5,
     "max_response_ms": 1500,
     "sites": [
-        "https://example.com",
-        "https://www.python.org",
-        "https://github.com",
+        {"url": "https://example.com", "expected": "Example Domain"},
+        {"url": "https://www.python.org", "expected": "Python"},
+        {"url": "https://github.com", "expected": "GitHub"},
         "https://httpbin.org/status/200",
         "https://httpbin.org/status/404",
         "https://this-site-does-not-exist-pysentinel.com"

@@ -171,50 +171,65 @@ class FileAgeCheck(Check):
         return self.make_result(status, detail)
 
 class WebsiteCheck(Check):
-    """Check if a website responds with 2xx and measure response time."""
+    """Check if a website responds with 2xx, measures speed, and optionally checks page content."""
 
-    def __init__(self, url, timeout=5, max_response_ms=1500):
+    def __init__(self, url, timeout=5, max_response_ms=1500, expected_word=None):
         super().__init__(f"Website ({url})")
         self.url = url
         self.timeout = timeout
         self.max_response_ms = max_response_ms
+        self.expected_word = expected_word
         self.last_status_code = "ERR"
         self.last_response_ms = 0.0
 
     def run(self):
-        start = time.perf_counter()
         try:
-            with urllib.request.urlopen(self.url, timeout=self.timeout) as response:
-                response_ms = round((time.perf_counter() - start) * 1000, 1)
-                status_code = response.status
+            start_time = time.perf_counter()
+            try:
+                with urllib.request.urlopen(self.url, timeout=self.timeout) as response:
+                    status_code = response.status
+                    content = response.read()
+                    charset = response.headers.get_content_charset() or "utf-8"
+            except urllib.error.HTTPError as response:
+                status_code = response.code
+                content = response.read()
+                charset = response.headers.get_content_charset() or "utf-8"
+
+            response_ms = round((time.perf_counter() - start_time) * 1000, 1)
+            response_text = content.decode(charset, errors="replace")
 
             self.last_status_code = status_code
             self.last_response_ms = response_ms
 
             if 200 <= status_code < 300:
+                # Stretch Goal: Verify expected word appears in page content
+                if self.expected_word and self.expected_word.lower() not in response_text.lower():
+                    return self.make_result(
+                        "FAIL",
+                        f"HTTP {status_code} | Missing expected word '{self.expected_word}'",
+                    )
+
                 if response_ms > self.max_response_ms:
                     return self.make_result(
                         "WARN",
-                        f"HTTP { status_code} | Slow response: {response_ms} ms (limit: {self.max_response_ms} ms)",
+                        f"HTTP {status_code} | Slow response: {response_ms} ms (limit: {self.max_response_ms} ms)",
                     )
                 return self.make_result("OK", f"HTTP {status_code} | {response_ms} ms")
-            return self.make_result("FAIL", f"HTTP {status_code} | {response_ms} ms")
 
-        except urllib.error.HTTPError as error:
-            response_ms = round((time.perf_counter() - start) * 1000, 1)
-            self.last_status_code = error.code
-            self.last_response_ms = response_ms
-            return self.make_result("FAIL", f"HTTP {error.code} | {response_ms} ms")
+            return self.make_result("FAIL", f"HTTP {status_code} | {response_ms} ms")
 
         except TimeoutError:
             self.last_status_code = "TIMEOUT"
             self.last_response_ms = 0.0
             return self.make_result("FAIL", f"Request timed out after {self.timeout}s")
 
-        except urllib.error.URLError as error:
+        except urllib.error.URLError as e:
             self.last_status_code = "CONN_ERR"
             self.last_response_ms = 0.0
-            return self.make_result("FAIL", f"Connection error: {error.reason}")
+            if isinstance(e.reason, TimeoutError):
+                self.last_status_code = "TIMEOUT"
+                return self.make_result("FAIL", f"Request timed out after {self.timeout}s")
+            return self.make_result("FAIL", "Connection failed (DNS error or unreachable)")
 
         except OSError as e:
             self.last_status_code = "ERR"

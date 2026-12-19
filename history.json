@@ -423,5 +423,60 @@
         "detail": "Connection error: [Errno 11001] getaddrinfo failed"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-19 16:36:26",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "239.3 GB free of 475.72 gb (50.3 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 134.1 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (13.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 139.7 ms"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 | 363.3 ms"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 816.6 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "OK",
+        "detail": "HTTP 200 | 562.3 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 | 554.9 ms"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection failed (DNS error or unreachable)"
+      }
+    ]
   }
 ]
