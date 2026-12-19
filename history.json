@@ -478,5 +478,60 @@
         "detail": "Connection failed (DNS error or unreachable)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-19 16:49:28",
+    "results": [
+      {
+        "name": "Disk space (.)",
+        "status": "OK",
+        "detail": "238.7 GB free of 475.72 gb (50.2 % | min: 20%)"
+      },
+      {
+        "name": "Folder Size (.)",
+        "status": "OK",
+        "detail": "Total size: 155.3 KB (max: 500 MB)"
+      },
+      {
+        "name": "Large File (.)",
+        "status": "OK",
+        "detail": "Largest file: checks.cpython-313.pyc (13.6 KB) | max: 100 MB)"
+      },
+      {
+        "name": "File Age (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit: 7 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 293.7 ms"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 | 593.5 ms"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 | 1345.4 ms"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "WARN",
+        "detail": "HTTP 200 | Slow response: 5570.0 ms (limit: 1500 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/404)",
+        "status": "FAIL",
+        "detail": "HTTP 404 | 545.1 ms"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-pysentinel.com)",
+        "status": "FAIL",
+        "detail": "Connection failed (DNS error or unreachable)"
+      }
+    ]
   }
 ]

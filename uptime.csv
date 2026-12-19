@@ -33,3 +33,9 @@ timestamp,url,status_code,response_ms,status
 2026-12-19 16:36:23,https://httpbin.org/status/200,200,562.3,OK
 2026-12-19 16:36:23,https://httpbin.org/status/404,404,554.9,FAIL
 2026-12-19 16:36:23,https://this-site-does-not-exist-pysentinel.com,CONN_ERR,0.0,FAIL
+2026-12-19 16:49:19,https://example.com,200,293.7,OK
+2026-12-19 16:49:19,https://www.python.org,200,593.5,OK
+2026-12-19 16:49:19,https://github.com,200,1345.4,OK
+2026-12-19 16:49:19,https://httpbin.org/status/200,200,5570.0,WARN
+2026-12-19 16:49:19,https://httpbin.org/status/404,404,545.1,FAIL
+2026-12-19 16:49:19,https://this-site-does-not-exist-pysentinel.com,CONN_ERR,0.0,FAIL
