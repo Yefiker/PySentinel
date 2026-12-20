@@ -1,155 +1,20 @@
-<!-- # PySentinel – System Health Snapshot (Week 1)
-
-A lightweight Python system health monitor built using only the Python standard library (`os`, `shutil`, and `datetime`).
-
-## Project Structure
-
-- `main.py` — Main entry point: runs configured checks, prints ANSI colour-coded results, logs history, and supports `--summary`
-- `checks.py` — OOP `Check` base class with `DiskSpaceCheck`, `FolderSizeCheck`, and `LargeFileCheck` subclasses
-- `config.py` — Loads monitoring thresholds and target folders from `config.json`
-- `config.json` — Configurable thresholds (`min_free_percent`, `max_folder_mb`, `max_file_mb`, `folders`)
-- `history.json` — Stores up to the last 50 monitoring runs
-- `monitor.py` — Week 1 standalone system health snapshot script
-
-## Features
-
-- **Disk Usage:** Reports total, used, and free disk space in GB and percentage.
-- **Folder Size:** Recursively calculates the total size of any selected folder using `os.walk()`, safely skipping restricted files (`PermissionError`).
-- **Top 5 Largest Files:** Finds and displays the 5 biggest files in human-readable units (`B`, `KB`, `MB`, `GB`).
-- **Extension Counter (Stretch Goal):** Counts files by extension (e.g., `.py`, `.txt`, `.md`).
-- **Interactive & Resilient:** Prompts for a folder path (defaults to the current folder on Enter) and shows a friendly message if the folder does not exist.
-- **Persistent Logging:** Appends a timestamped one-line summary to `health_log.txt` on every run.
-
-## Week 2: Configurable Checks with Classes (Current)
-
-## Features
-
-- **OOP Architecture:** Base `Check` class with standardized `{'name', 'status', 'detail'}` results and reusable subclasses.
-- **JSON Configuration:** Change thresholds and watched folders in `config.json` without editing Python code.
-- **Colour-Coded Status:** Prints clear `OK` (Green), `WARN` (Yellow), and `FAIL` (Red) statuses using ANSI colour codes.
-- **Run History & Summary:** Saves the last 50 runs to `history.json` and summarizes per-check failures with `--summary`.
-- **Added FileAgeCheck:** To check if chosen backup folder has no files newer than 7 days.
-
-## How to Run
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Yefiker/PySentinel.git
-   cd PySentinel
-   ```
-2. Run all configureed checks
-   ```bash
-   python main.py
-   ```
-   Run the script:
-3. ```bash
-   python monitor.py
-   ```
-4. Enter a folder path when prompted, or press **Enter** to scan the current folder.
-5. View the failure summary from history.json:
-   ```bash
-   python main.py --summary
-   ```
-
-## Sample Output
-
-```text
-Yefiker Bisrat@LAPTOP-HDFRP776 MINGW64 ~/OneDrive/Documents/PySentinel (main)
-$ python main.py
-
-=== PySentinel Monitor | 2026-12-12 10:53:39 ===
-[OK ] Disk space (.): 235.37 GB free of 475.72 gb (49.5 % | min: 20%)
-[OK ] Folder Size (.): Total size: 72.3 KB (max: 500 MB)
-[OK ] Large File (.): Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)
-
-Saved run to history.json.
-
-Yefiker Bisrat@LAPTOP-HDFRP776 MINGW64 ~/OneDrive/Documents/PySentinel (main)
-$ python main.py
-
-=== PySentinel Monitor | 2026-12-12 10:55:25 ===
-[FAIL] Disk space (.): 235.37 GB free of 475.72 gb (49.5 % | min: 99%)
-[FAIL] Folder Size (.): Total size: 72.8 KB (max: 0.001 MB)
-[OK ] Large File (.): Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)
-
-Saved run to history.json.
-
-Yefiker Bisrat@LAPTOP-HDFRP776 MINGW64 ~/OneDrive/Documents/PySentinel (main)
-$ python main.py
-
-=== PySentinel Monitor | 2026-12-12 10:56:00 ===
-[OK ] Disk space (.): 235.37 GB free of 475.72 gb (49.5 % | min: 20%)
-[OK ] Folder Size (.): Total size: 73.3 KB (max: 500 MB)
-[OK ] Large File (.): Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)
-
-Saved run to history.json.
-
-Yefiker Bisrat@LAPTOP-HDFRP776 MINGW64 ~/OneDrive/Documents/PySentinel (main)
-$ python main.py --summary
-
-=== PySentinel Failure Summary (3 runs recorded) ===
-Disk space (.) : 1 failure(s)
-Folder Size (.) : 1 failure(s)
-Large File (.) : 0 failure(s)
-=======================================================
-
-Yefiker Bisrat@LAPTOP-HDFRP776 MINGW64 ~/OneDrive/Documents/PySentinel (main)
-$ python main.py
-
-=== PySentinel Monitor | 2026-12-12 10:59:49 ===
-[OK ] Disk space (.): 235.36 GB free of 475.72 gb (49.5 % | min: 20%)
-[OK ] Folder Size (.): Total size: 73.8 KB (max: 500 MB)
-[OK ] Large File (.): Largest file: checks.cpython-313.pyc (7.5 KB) | max: 100 MB)
-
-Saved run to history.json.
-
-Yefiker Bisrat@LAPTOP-HDFRP776 MINGW64 ~/OneDrive/Documents/PySentinel (main)
-$ python monitor.py
-Enter folder to scan (press Enter for current folder):~/Downloads
-
-=======================================================
- PySentinel System Health Report  |  2026-12-12 11:35:08
-=======================================================
-Scanned Folder : C:\Users\Yefiker Bisrat\Downloads
-Disk Space     : Total: 475.72 GB | Used: 240.44 GB | Free: 235.28 GB (49.5%)
-Folder Size    : 12.2 GB
-
-Top 5 Largest Files:
-      1.7 GB  |  C:\Users\Yefiker Bisrat/Downloads\flutter_windows_3.41.7-stable.zip
-      1.3 GB  |  C:\Users\Yefiker Bisrat/Downloads\android-studio-panda4-patch1-windows.exe
-    598.7 MB  |  C:\Users\Yefiker Bisrat/Downloads\Docker Desktop Installer.exe
-    540.2 MB  |  C:\Users\Yefiker Bisrat/Downloads\Telegram Desktop\perfume_shop.zip
-    399.6 MB  |  C:\Users\Yefiker Bisrat/Downloads\postgresql-18.7-3-windows-x64.exe
-
-File Counts by Extension (Top 10):
-  51154 .js
-   9007 .ts
-   5649 .json
-   4932 .md
-   4754 .map
-   4191 No Extension
-   2889 .h
-   2120 .rst
-   1891 .py
-   1438 .cmake
-=======================================================
-summary saved to health_log.txt
-
-``` -->
-
 # PySentinel: Automated Web Intelligence & System Monitor
 
-A modular Python system-health and website-uptime monitoring tool built during the **SkillMe Python Internship**. PySentinel monitors disk space, folder sizes, file ages, and live website availability—logging results to JSON/CSV and generating summary reports.
+A modular Python system-health and website-uptime monitoring tool built during the **SkillMe Python Internship**. PySentinel monitors disk space, folder sizes, file ages, and live website availability—with scheduled watch mode, consecutive-failure alerts, an auto-refreshing HTML/Flask dashboard, and automated `pytest` tests.
 
 ## Project Structure
 
-- `main.py` — Main CLI entry point (runs checks, prints ANSI colour-coded output, logs history & uptime, supports `--summary` and `--report`)
+- `main.py` — Main CLI entry point (runs checks, `watch` mode, `--summary`, `--report`, alerts, and HTML generation)
 - `checks.py` — OOP `Check` base class with `DiskSpaceCheck`, `FolderSizeCheck`, `LargeFileCheck`, `FileAgeCheck`, and `WebsiteCheck`
 - `config.py` — Loads thresholds, watched folders, and target URLs from `config.json`
 - `config.json` — Configuration file for thresholds and monitored targets
+- `app.py` — Tiny Flask server that serves `status.html` live at `http://127.0.0.1:5000`
+- `test_pysentinel.py` — Automated `pytest` unit tests (with `unittest.mock.patch` for offline network testing)
 - `history.json` — Stores up to the last 50 monitoring runs
 - `uptime.csv` — Logs timestamped website status codes and response times
-- `requirements.txt` — Project dependencies (`requests`, `pip-system-certs`)
+- `alerts.log` — Logs consecutive-failure `ALERT` and `RECOVERED` events
+- `status.html` — Auto-refreshing HTML status dashboard
+- `requirements.txt` — Project dependencies (`requests`, `pip-system-certs`, `pytest`, `flask`)
 - `monitor.py` — Week 1 standalone system health snapshot script
 
 ## Quick Start & Commands
@@ -167,11 +32,28 @@ A modular Python system-health and website-uptime monitoring tool built during t
    pip install -r requirements.txt
    ```
 
-3. **Available commands:**
-   - `python main.py` — Run all configured system and website checks
-   - `python main.py --summary` — View failure counts per check from `history.json`
-   - `python main.py --report` — View uptime % and average response time per site from `uptime.csv`
-   - `python monitor.py` — Run the Week 1 interactive folder health snapshot
+3. **Run PySentinel:**
+   - Run all checks once: `python main.py`
+   - Run scheduled watch mode (every 60s): `python main.py watch --every 60`
+   - Serve live HTML dashboard with Flask: `python app.py` (then open `http://127.0.0.1:5000`)
+   - View failure summary from `history.json`: `python main.py --summary`
+   - View uptime % & avg response time from `uptime.csv`: `python main.py --report`
+   - Run automated tests: `pytest -v`
+   - Run Week 1 standalone snapshot: `python monitor.py`
+
+## Configuration (`config.json`)
+
+| Option             | Description                                               | Default |
+| :----------------- | :-------------------------------------------------------- | :------ |
+| `min_free_percent` | Minimum free disk space (%) before `FAIL`                 | `20`    |
+| `max_folder_mb`    | Maximum watched folder size (MB) before `FAIL`            | `500`   |
+| `max_file_mb`      | Maximum single file size (MB) before `FAIL`               | `100`   |
+| `max_age_days`     | Maximum days since newest backup file before `WARN`       | `7`     |
+| `folders`          | List of folders to monitor for size and largest file      | `["."]` |
+| `backup_folders`   | List of backup folders to monitor for file age            | `["."]` |
+| `timeout_seconds`  | HTTP request timeout in seconds                           | `5`     |
+| `max_response_ms`  | Response time (ms) threshold before `WARN`                | `1500`  |
+| `sites`            | List of URLs (or `{"url": ..., "expected": ...}` objects) | `[...]` |
 
 ---
 
@@ -185,6 +67,9 @@ A modular Python system-health and website-uptime monitoring tool built during t
 - Human-readable byte formatting (`B`, `KB`, `MB`, `GB`) and `PermissionError` handling
 - **Stretch Goal:** File counts by extension (`.py`, `.js`, `.md`, etc.)
 - Appends one-line timestamped summaries to `health_log.txt`
+
+<details>
+<summary>View Week 1 Terminal Output</summary>
 
 ```text
 $ python monitor.py
@@ -219,6 +104,10 @@ File Counts by Extension (Top 10):
 summary saved to health_log.txt
 ```
 
+</details>
+
+---
+
 ### Week 2: Configurable Checks with Classes
 
 **Features Added:**
@@ -228,6 +117,9 @@ summary saved to health_log.txt
 - **Stretch Goal:** `FileAgeCheck` to warn if a backup folder has no files newer than 7 days
 - Externalized thresholds in `config.json` (loaded via `config.py`)
 - ANSI colour-coded terminal output (`OK`, `WARN`, `FAIL`), `history.json` (last 50 runs), and `--summary`
+
+<details>
+<summary>View Week 2 Terminal Output</summary>
 
 ```text
 $ python main.py
@@ -248,6 +140,10 @@ $ python main.py --summary
 =======================================================
 ```
 
+</details>
+
+---
+
 ### Week 3: Website Uptime Checks with `requests`
 
 **Features Added:**
@@ -256,6 +152,9 @@ $ python main.py --summary
 - Separate handling for `Timeout`, `ConnectionError`, and `RequestException` (survives offline/unreachable URLs without crashing)
 - **Stretch Goal:** Optional keyword verification (`expected` word check inside page HTML)
 - Logs website results to `uptime.csv` and generates per-site uptime % and average response time via `--report`
+
+<details>
+<summary>View Week 3 Terminal Output</summary>
 
 ```text
 $ python main.py
@@ -286,4 +185,54 @@ $ python main.py --report
 =====================================================================================
 ```
 
+</details>
+
 ---
+
+### Week 4: Scheduled Monitoring, Alerts, Tests & Flask Dashboard
+
+**Features Added:**
+
+- **Scheduled Watch Mode:** `python main.py watch --every 60` runs checks in a loop, reloads `config.json` each round, and exits cleanly on `Ctrl+C` (`KeyboardInterrupt`)
+- **Smart Alerting & Recovery:** Tracks consecutive failures per check—fires `ALERT` only after **2 failures in a row** (terminal + `alerts.log`) and logs `RECOVERED` when `OK` again
+- **Auto-Refreshing Status Page:** Generates `status.html` with `<meta http-equiv="refresh">` and colour-coded status badges
+- **Stretch Goal (Flask App):** `app.py` serves `status.html` live at `http://127.0.0.1:5000`
+- **Automated `pytest` Suite:** 5 passing unit tests in `test_pysentinel.py` covering threshold logic, alert/recovery counters, uptime report math, and mocked `WebsiteCheck` failures using `unittest.mock.patch` (zero real network calls)
+
+<details>
+<summary>View Week 4 Watch Mode & Pytest Output</summary>
+
+```text
+$ python main.py watch --every 5
+Starting PySentinel watch mode (every 5s). Press Ctrl+C to stop.
+
+--- Watch Round #5 ---
+...
+[FAIL] Website (https://broken-demo-site.test): Connection failed (DNS error or unreachable)
+Updated history.json, uptime.csv, and status.html.
+Sleeping 5s...
+
+--- Watch Round #6 ---
+...
+[FAIL] Website (https://broken-demo-site.test): Connection failed (DNS error or unreachable)
+2026-12-20 15:52:27 | ALERT: Website (https://broken-demo-site.test) failed 2 times in a row (Connection failed (DNS error or unreachable))
+Updated history.json, uptime.csv, and status.html.
+Sleeping 5s...
+
+[PySentinel] Watch mode stopped cleanly. Goodbye!
+```
+
+```text
+$ pytest -v
+collected 5 items
+
+test_pysentinel.py::test_folder_size_threshold_ok_and_fail PASSED                    [ 20%]
+test_pysentinel.py::test_alert_counter_fires_after_two_failures_and_recovers PASSED  [ 40%]
+test_pysentinel.py::test_uptime_report_maths PASSED                                  [ 60%]
+test_pysentinel.py::test_website_check_timeout_mocked PASSED                         [ 80%]
+test_pysentinel.py::test_website_check_500_mocked PASSED                             [100%]
+
+====================== 5 passed in 0.41s =======================
+```
+
+</details>

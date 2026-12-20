@@ -17,6 +17,7 @@
         {"url": "https://github.com", "expected": "GitHub"},
         "https://httpbin.org/status/200",
         "https://httpbin.org/status/404",
-        "https://this-site-does-not-exist-pysentinel.com"
+        "https://this-site-does-not-exist-pysentinel.com",
+        "https://broken-demo-site.test"
     ]
 }
